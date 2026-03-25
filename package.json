@@ -1,0 +1,28 @@
+{
+  "name": "govuk-mcp",
+  "version": "1.0.0",
+  "description": "MCP server providing access to UK government APIs — TfL, NHS, Companies House, Parliament, postcodes, and more",
+  "main": "dist/index.js",
+  "bin": {
+    "govuk-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node --esm src/index.ts"
+  },
+  "type": "module",
+  "files": ["dist", "README.md"],
+  "keywords": ["mcp", "uk", "government", "tfl", "nhs", "companies-house", "parliament", "postcodes"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
