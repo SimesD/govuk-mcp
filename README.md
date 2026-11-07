@@ -1,6 +1,6 @@
 # govuk-mcp
 
-A TypeScript [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server providing access to 33 UK government APIs — all free, no registration required (except Companies House and EPC).
+A TypeScript [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server providing access to 46 UK government API tools — all free, no registration required (except Companies House and EPC).
 
 Built as a drop-in replacement for Python-based UK government MCP servers, with a single Node.js process and no runtime dependencies.
 
@@ -33,6 +33,19 @@ Built as a drop-in replacement for Python-based UK government MCP servers, with 
 | `get_company` | Get full company profile by company number |
 | `get_company_officers` | Get directors and officers of a company |
 | `get_company_filing_history` | Get a company's filing history |
+| `get_filing_document` | Read a filed document as text. Scans can't be read, but the PDF is saved |
+| `get_company_ownership` | Persons with significant control and related statements |
+| `get_company_charges` | Secured debts registered against a company |
+| `get_company_insolvency` | Insolvency cases and practitioners |
+| `get_company_registers` | Statutory registers held at Companies House |
+| `get_company_exemptions` | Exemptions from the persons with significant control rules |
+| `get_uk_establishments` | UK branches of overseas companies |
+| `search_officers` | Search officers by name |
+| `get_officer_appointments` | Company appointments under one officer id |
+| `search_disqualified_officers` | Search disqualified directors by name |
+| `get_officer_disqualifications` | Disqualification details for an officer id |
+| `company_due_diligence` | One report with profile, flags, officers, ownership, charges, insolvency and filings |
+| `officer_network` | Other companies a company's active officers are involved in |
 
 > Requires `COMPANIES_HOUSE_API_KEY` — free from [developer.company-information.service.gov.uk](https://developer.company-information.service.gov.uk)
 
@@ -101,6 +114,7 @@ node dist/index.js
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `COMPANIES_HOUSE_API_KEY` | For company tools | Free from Companies House Developer Hub |
+| `COMPANIES_HOUSE_DOWNLOAD_DIR` | No | Where filed PDFs are saved. Defaults to `data/downloads` if it exists, otherwise the system temp folder |
 | `EPC_API_KEY` | For EPC tool | Free from Open Data Communities (format: `email:key`) |
 | `TFL_API_KEY` | Optional | Increases TfL API rate limits |
 

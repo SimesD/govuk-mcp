@@ -8,15 +8,29 @@
   },
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node --test test/companies.test.mjs",
     "start": "node dist/index.js",
     "dev": "ts-node --esm src/index.ts"
   },
   "type": "module",
-  "files": ["dist", "README.md"],
-  "keywords": ["mcp", "uk", "government", "tfl", "nhs", "companies-house", "parliament", "postcodes"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "uk",
+    "government",
+    "tfl",
+    "nhs",
+    "companies-house",
+    "parliament",
+    "postcodes"
+  ],
   "license": "MIT",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.28.0"
+    "@modelcontextprotocol/sdk": "^1.28.0",
+    "pdf-parse": "^2.4.5"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
